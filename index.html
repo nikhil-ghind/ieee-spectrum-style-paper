@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Superintelligence Debate Has Serious Flaws</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #5f6368;
+    --rule: #e2e2e2;
+    --accent: #c8102e;
+    --accent-dark: #9e0c24;
+    --paper: #ffffff;
+    --tint: #f6f6f4;
+    --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    --serif: Georgia, "Times New Roman", "Source Serif Pro", serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.7;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+  }
+  .masthead-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+  }
+  .brand span { color: var(--accent); }
+  .nav {
+    display: flex;
+    gap: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .nav a { color: var(--ink); }
+  .nav a.active { color: var(--accent); }
+  @media (max-width: 760px) { .nav { display: none; } }
+
+  /* ---------- Article header ---------- */
+  .article { max-width: 1180px; margin: 0 auto; padding: 40px 24px 80px; }
+  .header { max-width: 860px; margin: 0 auto; }
+  .kicker {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  .kicker .sep { color: var(--rule); margin: 0 8px; }
+  .kicker .type { color: var(--muted); }
+  h1 {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: clamp(34px, 5.2vw, 56px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+  .dek {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: clamp(19px, 2.2vw, 23px);
+    line-height: 1.4;
+    color: #3c3c3c;
+    margin: 0 0 26px;
+    text-wrap: pretty;
+  }
+  .byline {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .byline strong { color: var(--ink); font-weight: 700; }
+
+  /* ---------- Hero ---------- */
+  figure.hero { margin: 34px auto 8px; max-width: 1080px; }
+  figure.hero svg { display: block; width: 100%; height: auto; background: #0d1117; }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  /* ---------- Body ---------- */
+  .body { max-width: 680px; margin: 40px auto 0; font-size: 19px; }
+  .body p { margin: 0 0 1.25em; }
+  .body > p:first-of-type::first-letter {
+    float: left;
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 4.3em;
+    line-height: 0.82;
+    padding: 6px 10px 0 0;
+    color: var(--accent);
+  }
+  .body h2 {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 27px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 2em 0 0.7em;
+  }
+  .lede-punch {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 21px;
+  }
+  sup.cite { font-family: var(--sans); font-size: 0.62em; line-height: 0; }
+  sup.cite a { padding: 0 1px; }
+
+  /* Pull quote */
+  .pullquote {
+    margin: 2em -40px;
+    padding: 6px 0 6px 28px;
+    border-left: 5px solid var(--accent);
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 27px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 760px) { .pullquote { margin: 1.6em 0; font-size: 23px; } }
+
+  /* Stat strip */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 2.2em 0;
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+  }
+  .stat { padding: 18px 16px 18px 0; }
+  .stat + .stat { padding-left: 16px; border-left: 1px solid var(--rule); }
+  .stat .num {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .label { font-size: 14px; color: var(--muted); line-height: 1.4; margin-top: 6px; }
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .stat + .stat { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+  }
+
+  /* Safeguards list */
+  .safeguards {
+    background: var(--tint);
+    padding: 26px 28px 10px;
+    margin: 1.6em 0 2em;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    counter-reset: sg;
+  }
+  .safeguards h3 {
+    margin: 0 0 16px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .safeguards ol { list-style: none; margin: 0; padding: 0; }
+  .safeguards li {
+    counter-increment: sg;
+    position: relative;
+    padding: 0 0 16px 44px;
+  }
+  .safeguards li::before {
+    content: counter(sg);
+    position: absolute; left: 0; top: -2px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    display: grid; place-items: center;
+  }
+  .safeguards strong { display: block; font-size: 16px; padding-top: 3px; }
+
+  /* Questions box */
+  .questions {
+    font-family: var(--sans);
+    font-size: 17px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 0;
+    margin: 0 0 1.4em;
+  }
+  .questions ul { margin: 0; padding-left: 1.1em; }
+  .questions li { margin: 6px 0; }
+  .questions li::marker { color: var(--accent); }
+
+  .endmark::after {
+    content: "";
+    display: inline-block;
+    width: 10px; height: 10px;
+    background: var(--accent);
+    margin-left: 8px;
+    vertical-align: baseline;
+  }
+
+  /* References */
+  .refs {
+    max-width: 680px;
+    margin: 56px auto 0;
+    padding-top: 22px;
+    border-top: 3px solid var(--ink);
+    font-family: var(--sans);
+  }
+  .refs h2 {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+  }
+  .refs ol { margin: 0; padding: 0; list-style: none; }
+  .refs li {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #333;
+    margin-bottom: 14px;
+  }
+  .refs li:target { background: #fff4f5; outline: 6px solid #fff4f5; }
+  .refs .n { color: var(--accent); font-weight: 700; }
+  .refs a { word-break: break-word; }
+
+  .tags {
+    max-width: 680px;
+    margin: 36px auto 0;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    font-family: var(--sans);
+  }
+  .tags span {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 12px;
+    border: 1px solid var(--ink);
+  }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    padding: 28px 24px;
+  }
+
+  @media print {
+    .masthead .nav, .tags { display: none; }
+    .article { padding-top: 0; }
+    figure.hero { break-inside: avoid; }
+    a { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">Spectrum<span>.</span></div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#" class="active">AI</a>
+      <a href="#">Biomedical</a>
+      <a href="#">Computing</a>
+      <a href="#">Robotics</a>
+      <a href="#">Policy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <div class="header">
+    <p class="kicker">Artificial Intelligence <span class="sep">|</span> <span class="type">Opinion</span></p>
+    <h1>The AI Superintelligence Debate Has Serious Flaws</h1>
+    <p class="dek">Medical AI does not need to become superintelligent to create serious risks. It only needs to be trusted before people understand its limits.</p>
+    <div class="byline">
+      <span>By <strong>Author Name</strong></span>
+      <span>01 Dec 2026</span>
+      <span>6 min read</span>
+    </div>
+  </div>
+
+  <figure class="hero">
+    <svg viewBox="0 0 1080 540" role="img" aria-label="Illustration of a medical scan overlaid with an AI alert reading 'Possible abnormality — confidence 94%'">
+      <defs>
+        <radialGradient id="glow" cx="45%" cy="50%" r="55%">
+          <stop offset="0" stop-color="#2a3a52"/>
+          <stop offset="1" stop-color="#0d1117"/>
+        </radialGradient>
+        <radialGradient id="lung" cx="50%" cy="45%" r="60%">
+          <stop offset="0" stop-color="#9fb3c8" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#9fb3c8" stop-opacity="0.05"/>
+        </radialGradient>
+        <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+          <path d="M36 0H0V36" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+        </pattern>
+      </defs>
+      <rect width="1080" height="540" fill="url(#glow)"/>
+      <rect width="1080" height="540" fill="url(#grid)"/>
+      <!-- stylized chest scan -->
+      <g transform="translate(300 60)">
+        <path d="M200 20 C 120 30, 60 120, 50 240 C 40 340, 80 410, 150 420 C 190 425, 205 380, 205 330 L 205 80 Z" fill="url(#lung)" stroke="#c9d6e3" stroke-opacity="0.35"/>
+        <path d="M260 20 C 340 30, 400 120, 410 240 C 420 340, 380 410, 310 420 C 270 425, 255 380, 255 330 L 255 80 Z" fill="url(#lung)" stroke="#c9d6e3" stroke-opacity="0.35"/>
+        <rect x="222" y="0" width="16" height="420" rx="8" fill="#c9d6e3" fill-opacity="0.25"/>
+        <g stroke="#c9d6e3" stroke-opacity="0.18" fill="none" stroke-width="6">
+          <path d="M215 90 C 150 80, 90 110, 60 150"/>
+          <path d="M215 140 C 150 130, 80 165, 52 210"/>
+          <path d="M215 190 C 150 185, 80 220, 50 270"/>
+          <path d="M215 240 C 160 240, 95 275, 62 325"/>
+          <path d="M245 90 C 310 80, 370 110, 400 150"/>
+          <path d="M245 140 C 310 130, 380 165, 408 210"/>
+          <path d="M245 190 C 310 185, 380 220, 410 270"/>
+          <path d="M245 240 C 300 240, 365 275, 398 325"/>
+        </g>
+        <!-- detection box -->
+        <circle cx="330" cy="235" r="16" fill="#e8eef5" fill-opacity="0.35"/>
+        <rect x="290" y="195" width="80" height="80" fill="none" stroke="#ff3355" stroke-width="2.5"/>
+        <path d="M290 195 h14 M290 195 v14 M370 195 h-14 M370 195 v14 M290 275 h14 M290 275 v-14 M370 275 h-14 M370 275 v-14" stroke="#ff3355" stroke-width="5"/>
+        <line x1="370" y1="235" x2="470" y2="175" stroke="#ff3355" stroke-width="1.5"/>
+      </g>
+      <!-- alert card -->
+      <g transform="translate(770 120)" font-family="Helvetica Neue, Arial, sans-serif">
+        <rect width="250" height="128" rx="4" fill="#ffffff"/>
+        <rect width="250" height="6" fill="#ff3355"/>
+        <text x="18" y="36" font-size="11" font-weight="700" fill="#c8102e" letter-spacing="1.5">AI ALERT</text>
+        <text x="18" y="62" font-size="17" font-weight="700" fill="#1a1a1a">Possible abnormality</text>
+        <text x="18" y="84" font-size="13" fill="#5f6368">Recommend further review</text>
+        <text x="18" y="112" font-size="13" fill="#1a1a1a">Confidence</text>
+        <rect x="100" y="102" width="110" height="10" fill="#e9e9e9"/>
+        <rect x="100" y="102" width="103" height="10" fill="#ff3355"/>
+        <text x="216" y="112" font-size="12" font-weight="700" fill="#1a1a1a">94%</text>
+      </g>
+      <g font-family="Helvetica Neue, Arial, sans-serif" fill="#c9d6e3" fill-opacity="0.55" font-size="12" letter-spacing="1">
+        <text x="40" y="50">SERIES 3 · AXIAL</text>
+        <text x="40" y="70">W 1500 / L −600</text>
+        <text x="40" y="500">MODEL v2.4 · NOT VALIDATED FOR THIS SITE</text>
+      </g>
+      <text x="770" y="290" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#ffffff" fill-opacity="0.85">Confidence is not</text>
+      <text x="770" y="316" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#ffffff" fill-opacity="0.85">the same as accuracy.</text>
+    </svg>
+    <figcaption>An AI alert can appear precise, confident, and immediate, even when the model was never validated on the hospital’s own patients. <em>Illustration</em></figcaption>
+  </figure>
+
+  <article class="body">
+    <p>A doctor opens a patient’s scan and sees an alert generated by an artificial intelligence system. The system identifies a possible abnormality and recommends further review. The alert appears precise, confident, and immediate.</p>
+
+    <p class="lede-punch">But confidence is not the same as accuracy.</p>
+
+    <p>This is one of the central problems in medical AI. Much of the public debate focuses on whether AI will eventually become smarter than humans. In hospitals, however, the more urgent question is simpler: Can medical professionals understand when an AI system is wrong?</p>
+
+    <p>The answer is still unclear.</p>
+
+    <h2>Medical AI Is Already Here</h2>
+
+    <p>AI is no longer only an experimental technology in medicine. The U.S. Food and Drug Administration reported that more than 1,600 AI-enabled medical devices had been authorized for marketing in the United States by September 2026. These systems are used in areas such as radiology, pathology, cardiology, neurology, and patient monitoring.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+
+    <div class="stats" role="group" aria-label="Key figures">
+      <div class="stat"><div class="num">1,600+</div><div class="label">AI-enabled medical devices authorized in the U.S. by Sept. 2026<sup class="cite"><a href="#ref-1">[1]</a></sup></div></div>
+      <div class="stat"><div class="num">83</div><div class="label">studies comparing generative AI with physicians on diagnosis<sup class="cite"><a href="#ref-2">[2]</a></sup></div></div>
+      <div class="stat"><div class="num">52.1%</div><div class="label">overall diagnostic accuracy of generative AI models<sup class="cite"><a href="#ref-2">[2]</a></sup></div></div>
+    </div>
+
+    <p>The growth of medical AI creates real opportunities. AI can help doctors identify patterns in medical images, organize patient records, prioritize urgent cases, and support clinical decision-making. In areas with limited medical resources, these tools may also help expand access to specialized knowledge.</p>
+
+    <p>However, authorization and usefulness do not mean that every system is equally reliable in every situation. Medical AI systems are trained and tested on specific data, populations, and tasks. A tool that performs well in one hospital may perform differently in another. A system that works well for one group of patients may be less accurate for another.</p>
+
+    <p>This makes safety a question of context.</p>
+
+    <h2>Accuracy Does Not Tell the Whole Story</h2>
+
+    <p>A 2025 systematic review and meta-analysis examined 83 studies comparing generative AI models with physicians on diagnostic tasks. The researchers found an overall diagnostic accuracy of 52.1 percent. The models performed similarly to non-expert physicians in some comparisons, but they performed significantly worse than expert physicians.<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+
+    <p>These results do not mean that AI has no value in medicine. They show that accuracy must be interpreted carefully.</p>
+
+    <p>For example, a system may correctly identify a disease in a controlled test but fail when patient information is incomplete. It may perform well on common conditions but struggle with rare diseases. It may also produce an explanation that sounds reasonable even when the evidence does not support the conclusion.</p>
+
+    <blockquote class="pullquote">The problem becomes more serious when clinicians assume that a confident system is a reliable system.</blockquote>
+
+    <h2>The Danger of Automation Bias</h2>
+
+    <p>One risk is automation bias, which occurs when people place too much trust in a computer-generated recommendation. A clinician may ignore contradictory evidence because the AI system appears objective or technically advanced.</p>
+
+    <p>The opposite problem can also occur. If a system produces too many incorrect alerts, clinicians may begin ignoring its recommendations. In that situation, a useful warning could be dismissed because previous alerts were unreliable.</p>
+
+    <p>Both problems show why medical AI safety cannot be measured only by asking whether the model produces the correct answer. Researchers and hospitals also need to study how people interact with the system.</p>
+
+    <div class="questions">
+      <ul>
+        <li>Does the AI show uncertainty?</li>
+        <li>Does it explain which information influenced the result?</li>
+        <li>Can a clinician challenge the recommendation?</li>
+        <li>Is there a clear process for reporting errors?</li>
+      </ul>
+    </div>
+
+    <p>These questions are part of safety because the system operates inside a human workflow.<sup class="cite"><a href="#ref-4">[4]</a></sup></p>
+
+    <h2>What Should a Safe Medical AI System Include?</h2>
+
+    <p>A safer medical AI system should include several layers of protection.<sup class="cite"><a href="#ref-3">[3]</a></sup></p>
+
+    <aside class="safeguards" aria-label="Layers of protection">
+      <h3>Five layers of protection</h3>
+      <ol>
+        <li><strong>A clearly defined intended use</strong></li>
+        <li><strong>Transparent training and evaluation data</strong></li>
+        <li><strong>Communicated uncertainty</strong></li>
+        <li><strong>Meaningful human oversight</strong></li>
+        <li><strong>Post-deployment monitoring</strong></li>
+      </ol>
+    </aside>
+
+    <p>First, developers should clearly define the system’s intended use. A tool designed to prioritize radiology images should not automatically be treated as a diagnostic authority.</p>
+
+    <p>Second, users need information about the data used to train and evaluate the system. They should know which patient populations were included, which were missing, and where performance may be weaker.<sup class="cite"><a href="#ref-4">[4]</a></sup></p>
+
+    <p>Third, the system should communicate uncertainty. Instead of presenting every output as a confident answer, it should indicate when the evidence is incomplete or when human review is especially important.</p>
+
+    <p>Fourth, medical professionals must remain involved in the decision-making process. Human oversight should be meaningful, not a formality where a doctor simply approves whatever the system recommends.</p>
+
+    <p>Finally, hospitals should monitor the system after deployment. Medical environments change, patient populations change, and software is updated. A model that was safe during testing may develop new weaknesses in practice.</p>
+
+    <h2>Trust Requires More Than Promises</h2>
+
+    <p>The debate about superintelligence often asks whether future AI systems will become powerful enough to escape human control. That question may matter, but medical safety problems do not require a superintelligent system.</p>
+
+    <p>A specialized system that is poorly tested, difficult to explain, or trusted too easily can already harm patients.</p>
+
+    <p>The most important question is therefore not whether AI will become smarter than humans. It is whether medical institutions will build systems that humans can understand, question, and correct.</p>
+
+    <p class="endmark">Medical AI should support clinical judgment, not quietly replace it. Trust should come from evidence, transparency, human oversight, and continuous monitoring. If those safeguards are missing, even an accurate-looking system may be unsafe.</p>
+  </article>
+
+  <section class="refs" aria-labelledby="refs-title">
+    <h2 id="refs-title">Works Cited</h2>
+    <ol>
+      <li id="ref-1"><span class="n">[1]</span><span>U.S. Food and Drug Administration. “Artificial Intelligence-Enabled Medical Devices.” Updated September 2026. <a href="https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices">https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices</a></span></li>
+      <li id="ref-2"><span class="n">[2]</span><span>“A Systematic Review and Meta-Analysis of Diagnostic Performance Comparison Between Generative AI and Physicians.” <em>npj Digital Medicine</em>, 2025. <a href="https://www.nature.com/articles/s41746-025-01543-z">https://www.nature.com/articles/s41746-025-01543-z</a></span></li>
+      <li id="ref-3"><span class="n">[3]</span><span>World Health Organization. <em>Ethics and Governance of Artificial Intelligence for Health: Guidance on Large Multi-Modal Models</em>. 2024/2025. <a href="https://www.who.int/publications/i/item/9789240084759">https://www.who.int/publications/i/item/9789240084759</a></span></li>
+      <li id="ref-4"><span class="n">[4]</span><span>U.S. Food and Drug Administration. “Transparency for Machine Learning-Enabled Medical Devices: Guiding Principles.” <a href="https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/transparency-machine-learning-enabled-medical-devices-guiding-principles">https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/transparency-machine-learning-enabled-medical-devices-guiding-principles</a></span></li>
+    </ol>
+  </section>
+
+  <div class="tags">
+    <span>Medical AI</span><span>Automation Bias</span><span>AI Safety</span><span>FDA</span><span>Healthcare</span>
+  </div>
+</main>
+
+<footer>CMPE 294 · Feature article in the style of a technology magazine</footer>
+
+</body>
+</html>
